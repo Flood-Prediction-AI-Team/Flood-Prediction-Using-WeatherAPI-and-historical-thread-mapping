@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==========================================
+% PACKAGES & TYPOGRAPHY
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.85in, top=0.95in, bottom=0.85in, headheight=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+
+% Color Palette
+\definecolor{navyaccent}{HTML}{1B365D}
+\definecolor{primaryblue}{HTML}{0284C7}
+\definecolor{tealaccent}{HTML}{0D9488}
+\definecolor{amberaccent}{HTML}{D97706}
+\definecolor{purpleaccent}{HTML}{7C3AED}
+\definecolor{emeraldaccent}{HTML}{059669}
+\definecolor{slateink}{HTML}{1E293B}
+\definecolor{mutedgray}{HTML}{64748B}
+\definecolor{boxbg}{HTML}{F8FAFC}
+\definecolor{rowtint}{HTML}{F1F5F9}
+\definecolor{phasebg}{HTML}{E2E8F0}
+
+% TikZ Diagram Styles
+\tikzset{
+    stageblue/.style={
+        rectangle, rounded corners=5pt, draw=blue!65!black, line width=0.8pt,
+        fill=blue!5, text width=12.6cm, align=center, inner sep=7pt,
+        font=\small\singlespacing
+    },
+    stagered/.style={
+        rectangle, rounded corners=5pt, draw=red!70!black, line width=0.8pt,
+        fill=red!6, text width=12.6cm, align=center, inner sep=7pt,
+        font=\small\singlespacing
+    },
+    nodeblue/.style={
+        rectangle, rounded corners=5pt, draw=blue!65!black, line width=0.8pt,
+        fill=blue!6, text width=3.2cm, minimum height=1.4cm, align=center, inner sep=5pt,
+        font=\footnotesize\singlespacing
+    },
+    nodegray/.style={
+        rectangle, rounded corners=5pt, draw=black!65, line width=0.8pt,
+        fill=gray!8, text width=3.1cm, minimum height=1.4cm, align=center, inner sep=5pt,
+        font=\footnotesize\singlespacing
+    },
+    nodeorange/.style={
+        rectangle, rounded corners=5pt, draw=orange!80!black, line width=0.8pt,
+        fill=orange!8, text width=3.4cm, minimum height=1.4cm, align=center, inner sep=5pt,
+        font=\footnotesize\singlespacing
+    },
+    nodepurple/.style={
+        rectangle, rounded corners=5pt, draw=purple!70!black, line width=0.8pt,
+        fill=purple!6, text width=3.8cm, minimum height=1.4cm, align=center, inner sep=5pt,
+        font=\footnotesize\singlespacing
+    },
+    nodegreen/.style={
+        rectangle, rounded corners=5pt, draw=green!55!black, line width=0.8pt,
+        fill=green!6, text width=3.8cm, minimum height=1.4cm, align=center, inner sep=5pt,
+        font=\footnotesize\singlespacing
+    },
+    flowarrow/.style={
+        -{Stealth[length=2.2mm, width=1.6mm]}, draw=black!60, line width=0.75pt
+    }
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navyaccent,
+    urlcolor=primaryblue,
+    citecolor=navyaccent,
+    pdfnewwindow=true,
+    pdftitle={UCS503 - Real-Time Flood Risk AI Prediction System Final Project Report},
+    pdfauthor={Amit Bishnoi, Diksha Garg}
+}
+
+% Global Spacing
+\setstretch{1.24}
+\setlist{itemsep=0.35em, parsep=0.15em, topsep=0.35em}
+\renewcommand{\arraystretch}{1.28}
+
+% Section & Subsection Formatting
+\titleformat{\section}
+  {\Large\bfseries\color{navyaccent}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{slateink}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{primaryblue}}
+  {\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{1.05em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.35em}
+\titlespacing*{\subsubsection}{0pt}{0.65em}{0.25em}
+
+% Smart Figure Loader: Renders image/PDF if uploaded in Overleaf, otherwise shows clean box
+\newcommand{\smartfigure}[4]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#1}{%
+            \includegraphics[width=0.94\textwidth, height=#4\textheight, keepaspectratio]{#1}%
+        }{%
+            \fcolorbox{gray!70}{boxbg}{%
+                \parbox[c][5.0cm][c]{0.90\textwidth}{%
+                    \centering
+                    \textbf{\textcolor{slateink}{[ INSERT DIAGRAM / SCREENSHOT HERE ]}}\\[0.3cm]
+                    \texttt{\textcolor{primaryblue}{\detokenize{#1}}}\\[0.2cm]
+                    {\small\textcolor{mutedgray}{Upload \texttt{\detokenize{#1}} to Overleaf and click Recompile to display this figure.}}%
+                }%
+            }%
+        }
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+% Running Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{mutedgray}{UCS503 Software Engineering}}
+\fancyhead[R]{\footnotesize\textcolor{mutedgray}{Flood-Risk AI Prediction System}}
+\fancyfoot[C]{\small\textcolor{slateink}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gray!40}\leaders\hrule height \headrulewidth\hfill}}
+
+% ==========================================
+% DOCUMENT START
+% ==========================================
+\begin{document}
+
+% ------------------------------------------
+% TITLE PAGE
+% ------------------------------------------
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \singlespacing
+    \vspace*{0.4cm}
+    {\Large\bfseries\textcolor{navyaccent}{THAPAR INSTITUTE OF ENGINEERING AND\\TECHNOLOGY, PATIALA}\par}
+    \vspace{0.25cm}
+    {\large\textcolor{slateink}{Department of Computer Science and Engineering}\par}
+
+    \vspace{1.15cm}
+    \noindent\textcolor{navyaccent}{\rule{\linewidth}{0.6mm}}
+    \vspace{0.45cm}
+    {\Huge\bfseries\textcolor{navyaccent}{Real-Time Flood Risk AI\\Prediction System}\par}
+    \vspace{0.3cm}
+    {\normalsize\itshape\textcolor{slateink}{Fusing Live Meteorological Telemetry with Spatial Historical Flood Intelligence}\par}
+    \vspace{0.45cm}
+    \noindent\textcolor{navyaccent}{\rule{\linewidth}{0.6mm}}
+
+    \vspace{0.95cm}
+    {\Large\bfseries\textcolor{slateink}{Final Project Report}\par}
+    \vspace{0.3cm}
+    {\normalsize\textcolor{mutedgray}{Submitted in partial fulfillment of the requirements for the course}\par}
+    \vspace{0.2cm}
+    {\large\bfseries\textcolor{navyaccent}{UCS503}\par}
+    {\large\bfseries\textcolor{slateink}{Software Engineering}\par}
+
+    \vspace{0.95cm}
+    \begin{tabularx}{0.90\textwidth}{@{}X X@{}}
+        \textbf{\textcolor{mutedgray}{Submitted By:}} & \textbf{\textcolor{mutedgray}{Submitted To:}} \\[0.25em]
+        \textbf{Amit Bishnoi} (Roll No: 1024240005) & \textbf{Jeelani Sir} \\
+        \textbf{Diksha Garg} (Roll No: 1024240015) & Department of CSE, TIET \\
+        \textbf{Group: 3X11} (BE 3rd Year, AIML) &
+    \end{tabularx}
+
+    \vspace{1.05cm}
+    \fcolorbox{gray!35}{boxbg}{%
+        \parbox{0.92\textwidth}{%
+            \renewcommand{\arraystretch}{1.25}
+            \begin{tabularx}{\linewidth}{@{}l X@{}}
+                \small\textbf{Live Web App:}  & \small\url{https://flood-risk-ai-chi.vercel.app/} \\
+                \small\textbf{Documentation:} & \small\url{https://Flood-Prediction-AI-Team.github.io/Flood-Prediction-Using-WeatherAPI-and-historical-thread-mapping/} \\
+                \small\textbf{GitHub Repo:}   & \small\url{https://github.com/Flood-Prediction-AI-Team/Flood-Prediction-Using-WeatherAPI-and-historical-thread-mapping}
+            \end{tabularx}
+        }%
+    }
+
+    \vfill
+    {\large\bfseries\textcolor{slateink}{November 2026}\par}
+\end{titlepage}
+
+% ------------------------------------------
+% PAGE 1: DECLARATION & ABSTRACT
+% ------------------------------------------
+\setcounter{page}{1}
+\section*{Declaration}
+\addcontentsline{toc}{section}{Declaration}
+
+We hereby declare that the project work entitled ``Real-Time Flood Risk AI Prediction System'' submitted to the Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology, Patiala, in partial fulfillment of the course \textbf{UCS503 Software Engineering}, is an authentic record of our original engineering work carried out during the semester.
+
+\vspace{0.6cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+    \textbf{Amit Bishnoi} (1024240005) & \textbf{Diksha Garg} (1024240015) \\
+    \small Group: 3X11 (BE Third Year, AIML) & \small Group: 3X11 (BE Third Year, AIML)
+\end{tabularx}
+
+\vspace{0.9cm}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Floods remain one of the most destructive natural hazards globally, yet conventional prediction tools operate in isolated silos: static Geographical Information System (GIS) hazard maps fail to reflect sudden meteorological surges, while live weather APIs provide instantaneous atmospheric metrics without historical disaster context. This report presents the \textbf{Real-Time Flood Risk AI Prediction System}, a production-deployed, 3-tier full-stack machine learning web application that dynamically fuses live meteorological telemetry with spatial historical flood proximity.
+
+When a user queries any global city or region, the system resolves geographic coordinates via the OpenWeatherMap Geocoding API (with an OpenStreetMap Nominatim fallback), ingests live temperature, rainfall, humidity, and wind speed, and computes geodesic distances against Dartmouth Flood Observatory (DFO) historical flood centroids within a $100\text{ km}$ radius using the Haversine formula. These fused signals form a 5-feature vector evaluated by a Scikit-Learn Random Forest classifier (\texttt{flood\_model.pkl}) trained on balanced historical and Gaussian-noise-augmented data to classify localized threat into \textit{Low Risk}, \textit{Medium Risk}, or \textit{High Risk}. The system is deployed publicly on Vercel's serverless Python runtime with an interactive Leaflet.js glassmorphism dashboard.
+
+\newpage
+
+% ------------------------------------------
+% PAGE 2-3: CONTENTS, LIST OF FIGURES & TABLES
+% ------------------------------------------
+\tableofcontents
+\vspace{0.8cm}
+\listoffigures
+\vspace{0.8cm}
+\listoftables
+\newpage
+
+% ==========================================
+% 1. INTRODUCTION
+% ==========================================
+\section{Introduction}
+
+\subsection{Overview}
+Accurate, real-time flood risk assessment requires answering two simultaneous questions: what is the atmosphere doing right now, and how historically vulnerable is this exact terrain to inundation? Relying solely on real-time precipitation ignores watershed susceptibility, whereas relying solely on historical flood records cannot anticipate sudden cloudbursts or cyclonic storms.
+
+The \textbf{Real-Time Flood Risk AI Prediction System} bridges this gap through an automated, sub-second data fusion and machine learning inference pipeline accessible via any web browser at \url{https://flood-risk-ai-chi.vercel.app/}.
+
+\subsection{Project Objectives}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Real-Time Atmospheric Ingestion:} Integrate OpenWeatherMap REST APIs to retrieve live temperature ($^\circ\text{C}$), 1-hour rainfall ($\text{mm}$), relative humidity ($\%$), and wind speed ($\text{m/s}$) for any queried location.
+    \item \textbf{Geospatial Threat Indexing:} Implement Haversine geodesic distance computation over consolidated Dartmouth Flood Observatory (DFO) records to count historical disasters within $100\text{ km}$ and measure proximity to the nearest flood epicenter.
+    \item \textbf{Noise-Resilient ML Classification:} Train and serve a Random Forest classifier using balanced historical events and Gaussian-overlapping synthetic records to eliminate rigid threshold overfitting.
+    \item \textbf{Interactive GIS Dashboard \& Cloud Deployment:} Deliver a responsive Leaflet.js interface deployed on Vercel with automated GitHub CI/CD and a dedicated MkDocs documentation portal.
+\end{enumerate}
+
+% ==========================================
+% 2. BACKGROUND AND LITERATURE REVIEW
+% ==========================================
+\section{Background and Literature Review}
+
+\subsection{Global Flood Archives and Remote Sensing}
+The Dartmouth Flood Observatory (DFO) maintains an active global archive of $5,513$ major flood events recorded since 1985, combining satellite remote sensing (MODIS, Landsat, synthetic aperture radar) with governmental and ground-based reports. Each record captures verified geographic flood centroids (\texttt{Centroid\_X}, \texttt{Centroid\_Y}) and severity metadata.
+
+\subsection{Comparison of Existing Approaches}
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Existing Flood Assessment Paradigms vs. Fused AI Approach}
+    \label{tab:comparison}
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{3.6cm} X X}
+        \toprule
+        Approach & Core Mechanism & Key Limitation \\
+        \midrule
+        Static GIS Hazard Maps & Pre-computed floodplain elevation and historical inundation polygons. & Completely blind to real-time rainfall surges and storm progression. \\
+        Consumer Weather APIs & Real-time meteorological telemetry and short-term precipitation forecasts. & Lacks historical watershed context; treats $15\text{ mm}$ rain identically in arid and flood-prone basins. \\
+        Physical Hydrological Models & Distributed differential equations modeling river discharge and runoff. & Requires expensive local river-gauge hardware and heavy compute, preventing instant global lookup. \\
+        Flood-Risk AI (Proposed) & Fuses live OpenWeather telemetry with $100\text{ km}$ DFO spatial history in a cached Random Forest model. & Provides instant, hardware-free global inference via a serverless REST API. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ==========================================
+% 3. PROBLEM STATEMENT AND SYSTEM REQUIREMENTS
+% ==========================================
+\section{Problem Statement and System Requirements}
+
+\subsection{Problem Statement}
+Moderate precipitation occurring within a historically flood-prone river basin poses a substantially higher inundation danger than identical precipitation in an arid zone. However, existing publicly accessible tools evaluate live weather and historical disaster records in isolation. Furthermore, naive rule-based classifiers relying on fixed rainfall thresholds overfit to extreme events and misclassify borderline atmospheric conditions.
+
+The objective of this engineering project is to design, implement, verify, and deploy a unified 3-tier web platform that automatically resolves any geographic query, fuses live meteorological signals with $100\text{ km}$ spatial disaster history, and outputs calibrated multi-tier flood risk predictions in real time.
+
+\subsection{Software Requirements Specification (SRS)}
+
+\subsubsection{Functional Requirements}
+\begin{itemize}
+    \item \textbf{FR-1 (City Geocoding):} The system shall resolve any valid city or region name into latitude and longitude coordinates using OpenWeatherMap Geocoding with an OpenStreetMap Nominatim fallback.
+    \item \textbf{FR-2 (Live Telemetry Ingestion):} The backend shall fetch live temperature ($^\circ\text{C}$), 1-hour rainfall ($\text{mm}$), humidity ($\%$), and wind speed ($\text{m/s}$), falling back gracefully to safe defaults if external API quotas are exceeded.
+    \item \textbf{FR-3 (Spatial Proximity Indexing):} The system shall compute the count of historical floods within $100\text{ km}$ and the exact geodesic distance ($\text{km}$) to the nearest historical epicenter.
+    \item \textbf{FR-4 (ML Threat Classification):} The system shall classify localized risk into \textit{Low Risk}, \textit{Medium Risk}, or \textit{High Risk} using the pre-trained Random Forest model.
+    \item \textbf{FR-5 (Interactive GIS Visualization):} The frontend shall render an interactive Leaflet.js map that flies to the queried coordinates and overlays a color-coded $50\text{ km}$ threat radius circle.
+    \item \textbf{FR-6 (Error Handling):} The API shall return structured HTTP \texttt{400} responses for missing city queries and HTTP \texttt{404} responses for unresolvable locations.
+\end{itemize}
+
+\subsubsection{Non-Functional Requirements}
+\begin{itemize}
+    \item \textbf{NFR-1 (Low-Latency Inference):} Reference datasets and model weights shall be cached in module memory so repeat predictions execute in under $1\text{ second}$.
+    \item \textbf{NFR-2 (Security):} API credentials (\texttt{WEATHER\_API\_KEY}) shall never be committed to version control and shall be injected via encrypted environment variables.
+    \item \textbf{NFR-3 (Availability \& Portability):} The application shall operate cross-platform (Windows local development and Linux serverless production on Vercel).
+\end{itemize}
+
+% ==========================================
+% 4. SYSTEM ARCHITECTURE AND METHODOLOGY
+% ==========================================
+\section{System Architecture and Methodology}
+
+\subsection{3-Tier Serverless Architecture}
+The codebase inside \texttt{Code/} implements an object-oriented, decoupled 3-tier architecture exposed via \texttt{app.py} for Vercel's Python WSGI runtime:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Tier 1 --- Presentation Layer} (\texttt{templates/index.html}, \texttt{static/style.css}, \texttt{static/script.js}): A responsive glassmorphism HUD overlaid on a Leaflet.js map displaying live weather telemetry, historical threat metrics, and risk status badges.
+    \item \textbf{Tier 2 --- Application \& Inference Layer} (\texttt{PredictionController}, \texttt{DataFusionEngine}, \texttt{MLPredictor}): Orchestrates API requests, constructs normalized feature vectors, and runs cached Scikit-Learn Random Forest inference.
+    \item \textbf{Tier 3 --- External Services \& Data Layer} (\texttt{LocationQuery}, \texttt{WeatherAPIService}, \texttt{HistoricalDatabase}): Connects to OpenWeatherMap REST APIs and queries \texttt{fused\_historical\_database.csv}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[stageblue] (s1) {
+            \textbf{Stage 1: Query Ingestion \& Geocoding (\texttt{LocationQuery})}\\
+            \textcolor{black!75}{User inputs a city or region on the web dashboard; OpenWeatherMap Geocoding API (with Nominatim fallback) resolves exact latitude and longitude.}
+        };
+        \node[stageblue, below=of s1] (s2) {
+            \textbf{Stage 2: Live Meteorological Telemetry (\texttt{WeatherAPIService})}\\
+            \textcolor{black!75}{Serverless Flask backend fetches real-time temperature ($^\circ\text{C}$), 1-hour precipitation ($\text{mm}$), relative humidity ($\%$), and wind speed ($\text{m/s}$).}
+        };
+        \node[stageblue, below=of s2] (s3) {
+            \textbf{Stage 3: 100 km Haversine Spatial Indexing (\texttt{HistoricalDatabase})}\\
+            \textcolor{black!75}{Computes geodesic distances against cached DFO historical flood centroids to count past threats within $100\text{ km}$ and measure nearest epicenter distance.}
+        };
+        \node[stageblue, below=of s3] (s4) {
+            \textbf{Stage 4: Feature Fusion \& Random Forest Inference (\texttt{DataFusionEngine} \& \texttt{MLPredictor})}\\
+            \textcolor{black!75}{Normalizes the 5-dimensional feature vector and executes the cached Scikit-Learn Random Forest classifier (\texttt{flood\_model.pkl}).}
+        };
+        \node[stagered, below=of s4] (s5) {
+            \textbf{Stage 5: Risk Classification \& Interactive GIS Visualization}\\
+            \textcolor{black!75}{Returns structured JSON to classify \textbf{Low}, \textbf{Medium}, or \textbf{High Risk}, updating HUD cards and rendering a color-coded $50\text{ km}$ Leaflet.js radius.}
+        };
+
+        \draw[flowarrow] (s1.south) -- (s2.north);
+        \draw[flowarrow] (s2.south) -- (s3.north);
+        \draw[flowarrow] (s3.south) -- (s4.north);
+        \draw[flowarrow] (s4.south) -- (s5.north);
+    \end{tikzpicture}
+    \caption{3-Tier Serverless System Architecture and Data Fusion Pipeline}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Haversine Spatial Indexing}
+To compute the geodesic distance $d$ (in $\text{km}$) between the target city $(\phi_1, \lambda_1)$ and each historical flood centroid $(\phi_2, \lambda_2)$ on Earth's sphere ($R = 6371.0\text{ km}$), the system evaluates:
+\begin{equation}
+    a = \sin^2\!\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\!\left(\frac{\Delta\lambda}{2}\right), \qquad
+    d = 2R\,\operatorname{atan2}\!\left(\sqrt{a}, \sqrt{1-a}\right)
+\end{equation}
+All events satisfying $d \le 100\text{ km}$ increment \texttt{past\_floods\_100km}, while $\min(d)$ defines \texttt{nearest\_flood\_km}.
+
+\subsection{Dataset Fusion and Random Forest Training}
+In \texttt{Merged\_dataset/dataset\_fusion.ipynb} and \texttt{train\_model.ipynb}, historical DFO flood events are combined with baseline normal weather records (\texttt{daily\_weather.parquet}) to build \texttt{fused\_historical\_database\_balanced.csv}. Gaussian noise is injected across meteorological decision boundaries so the Random Forest classifier (\texttt{scikit-learn==1.9.0}) learns smooth multi-variable interactions across its 5 input features:
+\[
+    \texttt{[live\_rain\_mm, humidity\_pct, wind\_speed\_ms, past\_floods\_100km, nearest\_flood\_km]}
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=0.75cm]
+        \node[nodeblue] (d1) {
+            \textbf{Raw Data Sources}\\
+            \textcolor{black!75}{DFO Flood Archive \& Baseline Weather Parquet}
+        };
+        \node[nodegray, right=of d1] (d2) {
+            \textbf{Balanced Fusion}\\
+            \textcolor{black!75}{100 km Haversine Features \& Gaussian Noise}
+        };
+        \node[nodeorange, above right=0.35cm and 0.85cm of d2] (d3) {
+            \textbf{Model Training}\\
+            \textcolor{black!75}{Random Forest Classifier (\texttt{scikit-learn 1.9.0})}
+        };
+        \node[nodeorange, below right=0.35cm and 0.85cm of d2] (d4) {
+            \textbf{Feature Validation}\\
+            \textcolor{black!75}{5-Feature Vector Boundary Verification}
+        };
+        \node[nodepurple, right=0.8cm of d3] (d5) {
+            \textbf{Serialized Artifact}\\
+            \textcolor{black!75}{Exported \texttt{flood\_model.pkl} Cached in RAM}
+        };
+        \node[nodegreen, right=0.8cm of d4] (d6) {
+            \textbf{Threat Output}\\
+            \textcolor{black!75}{Low / Medium / High Risk Classification}
+        };
+
+        \draw[flowarrow] (d1.east) -- (d2.west);
+        \draw[flowarrow] (d2.north) |- (d3.west);
+        \draw[flowarrow] (d2.south) |- (d4.west);
+        \draw[flowarrow] (d3.east) -- (d5.west);
+        \draw[flowarrow] (d4.east) -- (d6.west);
+    \end{tikzpicture}
+    \caption{Dataset Fusion, Gaussian Boundary Augmentation, and Random Forest Training Workflow}
+    \label{fig:ml_pipeline}
+\end{figure}
+
+% ==========================================
+% 5. SOFTWARE ENGINEERING ARTIFACTS
+% ==========================================
+\section{Software Engineering Artifacts}
+This dedicated section consolidates all eight system modeling diagrams (Use Case, multi-level Data Flow Diagrams, Class, Sequence, Activity, Collaboration, Entity-Relationship, and Deployment Diagrams) alongside the semester project work breakdown schedule and Gantt chart.
+
+\subsection{UML and System Diagrams (All 8 Diagrams)}
+
+\subsubsection{1. Use Case Diagram}
+Illustrates actor interactions between the End User, OpenWeatherMap APIs, and the Flood-Risk AI System across city search, telemetry ingestion, spatial indexing, and risk visualization.
+\smartfigure{usecasediagram.png}{UML Use Case Diagram — Real-Time Flood Risk AI System}{fig:usecase}{0.40}
+
+\subsubsection{2. Data Flow Diagrams (DFD Level 0, Level 1, and Level 2)}
+Traces data transformations across hierarchical levels from the Level 0 context boundary to Level 1 process decomposition and Level 2 detailed spatial and machine learning inference pipelines.
+\smartfigure{level0DFD.png}{Data Flow Diagram (Level 0 — Context Diagram)}{fig:dfd0}{0.38}
+\smartfigure{level1DFD.png}{Data Flow Diagram (Level 1 — System Process Decomposition)}{fig:dfd1}{0.38}
+\smartfigure{level2DFD.png}{Data Flow Diagram (Level 2 — Detailed Feature Fusion and Inference Pipeline)}{fig:dfd2}{0.38}
+
+\subsubsection{3. Class Diagram}
+Models the object-oriented structure of \texttt{backend.py}, detailing attributes, visibility modifiers, and associations across \texttt{PredictionController}, \texttt{DataFusionEngine}, \texttt{LocationQuery}, \texttt{WeatherAPIService}, \texttt{HistoricalDatabase}, and \texttt{MLPredictor}.
+\smartfigure{classdiagram.png}{UML Class Diagram — 3-Tier Backend Object Model}{fig:class}{0.42}
+
+\subsubsection{4. Sequence Diagram}
+Captures the chronological message exchange from the browser's \texttt{GET /predict?city=...} call through geocoding, weather fetching, Haversine lookup, Random Forest prediction, and Leaflet map update.
+\smartfigure{sequencediagram.png}{UML Sequence Diagram — End-to-End Prediction Request Lifecycle}{fig:sequence}{0.42}
+
+\subsubsection{5. Activity Diagram}
+Depicts the control flow, decision branches (geocoding validity, API fallback trigger), and data aggregation steps inside \texttt{DataFusionEngine.orchestrate\_pipeline()}.
+\smartfigure{activitydiagram.png}{UML Activity Diagram — Data Fusion and Fallback Workflow}{fig:activity}{0.42}
+
+\subsubsection{6. Collaboration Diagram}
+Highlights structural links and numbered message passing among collaborating objects (\texttt{PredictionController}, \texttt{LocationQuery}, \texttt{DataFusionEngine}, \texttt{WeatherAPIService}, \texttt{HistoricalDatabase}, and \texttt{MLPredictor}) during inference.
+\smartfigure{collaborationdiagram.png}{UML Collaboration Diagram — Object Links and Message Ordering}{fig:collaboration}{0.42}
+
+\subsubsection{7. Entity-Relationship (ER) Diagram}
+Models the relational schema and attributes connecting queried locations, live meteorological observations, historical DFO flood records, and generated flood risk assessments.
+\smartfigure{ER Diagram.png}{Entity-Relationship (ER) Diagram — Geospatial and Meteorological Data Schema}{fig:er}{0.42}
+
+\subsubsection{8. Deployment Diagram}
+Maps physical and cloud execution nodes, illustrating the Client Browser communicating over HTTPS with Vercel's Edge Network and Serverless Python Container alongside GitHub Pages documentation hosting.
+\smartfigure{deploymentdiagram.png}{UML Deployment Diagram — Cloud Production Topology}{fig:deployment}{0.42}
+
+\subsection{Project Work Breakdown Schedule and Gantt Chart}
+Project execution began on \textbf{August 3, 2026} and progressed across five structured engineering phases covering project inception, system architecture modeling, DFO geospatial data fusion, machine learning and Flask backend development, and frontend/cloud deployment.
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.14}
+    \caption{Detailed Project Task Schedule and Work Breakdown Structure (Started August 3, 2026)}
+    \label{tab:schedule}
+    \begin{tabularx}{\textwidth}{X p{2.45cm} p{1.65cm} p{1.65cm} >{\bfseries}p{1.65cm}}
+        \toprule
+        Task / Deliverable & Assigned To & Start Date & End Date & Status \\
+        \midrule
+        \rowcolor{phasebg}\multicolumn{5}{l}{\textbf{Phase 1: Inception, Planning \& Documentation}} \\
+        Project Conception \& Scoping & Amit Bishnoi & 8/3/2026 & 8/8/2026 & Completed \\
+        Core Idea: Fusing Live Weather with Historical Disaster Records & Amit \& Diksha & 8/3/2026 & 8/11/2026 & Completed \\
+        Team Roles \& Repository Initialization & Amit \& Diksha & 8/7/2026 & 8/13/2026 & Completed \\
+        MkDocs \& GitHub Pages Configuration & Amit Bishnoi & 8/10/2026 & 8/15/2026 & Completed \\
+        \rowcolor{phasebg}\multicolumn{5}{l}{\textbf{Phase 2: System Architecture \& Technical Design}} \\
+        Academic Proposal Drafting (LaTeX) & Diksha Garg & 8/10/2026 & 8/15/2026 & Completed \\
+        Pitch Slide Deck Design & Diksha Garg & 8/11/2026 & 8/13/2026 & Completed \\
+        UML Use Case Design & Amit Bishnoi & 8/12/2026 & 8/13/2026 & Completed \\
+        Data Flow Diagram (DFD) Modeling & Diksha Garg & 8/14/2026 & 8/15/2026 & Completed \\
+        Entity-Relationship (ER) Architecture & Diksha Garg & 9/7/2026 & 9/8/2026 & Completed \\
+        Activity Diagram & Amit Bishnoi & 9/9/2026 & 9/10/2026 & Completed \\
+        \rowcolor{phasebg}\multicolumn{5}{l}{\textbf{Phase 3: Data Engineering \& Spatial Prototyping}} \\
+        Historical Data Ingestion \& Collection & Amit Bishnoi & 8/12/2026 & 8/15/2026 & Completed \\
+        Data Cleaning \& Standardization & Diksha Garg & 8/16/2026 & 8/19/2026 & Completed \\
+        Dataset Merging (Fused Database) & Diksha Garg & 8/19/2026 & 8/21/2026 & Completed \\
+        Spatial Indexing \& Haversine Math & Diksha Garg & 8/22/2026 & 8/25/2026 & Completed \\
+        \rowcolor{phasebg}\multicolumn{5}{l}{\textbf{Phase 4: Machine Learning \& Backend Development}} \\
+        Feature Engineering Pipeline & Amit Bishnoi & 8/27/2026 & 8/28/2026 & Completed \\
+        Machine Learning Model Training & Amit Bishnoi & 8/30/2026 & 9/3/2026 & Completed \\
+        Flask Server \& API Routing & Amit Bishnoi & 9/5/2026 & 9/7/2026 & Completed \\
+        Synthetic Overlapping Data Generation & Amit Bishnoi & 9/14/2026 & 9/21/2026 & Completed \\
+        Mock Weather Fallback System & Amit Bishnoi & 10/7/2026 & 10/13/2026 & Completed \\
+        \rowcolor{phasebg}\multicolumn{5}{l}{\textbf{Phase 5: Frontend Integration, Cloud Deployment \& Final Documentation}} \\
+        Frontend UI Dashboard Layout & Amit Bishnoi & 8/13/2026 & 8/15/2026 & Completed \\
+        Leaflet.js Mapping Integration & Amit \& Diksha & 9/3/2026 & 9/5/2026 & Completed \\
+        Gantt Chart Milestone Planning & Diksha Garg & 9/9/2026 & 9/9/2026 & Completed \\
+        Progress Journal Authoring & Amit \& Diksha & 8/3/2026 & 9/13/2026 & Completed \\
+        Vercel Serverless Deployment, Testing \& Final Report & Amit \& Diksha & 10/14/2026 & 11/15/2026 & Completed \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\smartfigure{gantt_chart.pdf}{Project Execution Gantt Chart Across Phases 1--5}{fig:gantt}{0.52}
+
+% ==========================================
+% 6. IMPLEMENTATION, CLOUD DEPLOYMENT, AND RESULTS
+% ==========================================
+\section{Implementation, Cloud Deployment, and Results}
+
+\subsection{Production Cloud Deployment on Vercel}
+Transitioning the application from local development (\texttt{127.0.0.1:5000}) to public internet hosting at \url{https://flood-risk-ai-chi.vercel.app/} required solving several cloud engineering challenges:
+\begin{itemize}
+    \item \textbf{Relative API Routing:} Replaced hardcoded localhost URLs in \texttt{static/script.js} with relative \texttt{/predict?city=...} requests so frontend and backend communicate seamlessly under one HTTPS domain.
+    \item \textbf{Serverless WSGI Entrypoint \& Caching:} Added \texttt{Code/app.py} exporting the Flask \texttt{app} object and cached the Random Forest model and DFO CSV database at module level to eliminate per-request disk I/O.
+    \item \textbf{Bundle Size Optimization:} Configured \texttt{.vercelignore} to exclude $19.5\text{ MB}$ of raw training archives and Jupyter notebooks, reducing the serverless deployment bundle by $95\%$ (from $20.5\text{ MB}$ to under $1\text{ MB}$) with pinned \texttt{scikit-learn==1.9.0}.
+    \item \textbf{Cloud-Compatible Geocoding:} Prioritized OpenWeatherMap's Geocoding API over public Nominatim endpoints to prevent cloud data-center IP rate limiting.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=0.85cm]
+        \node[nodeblue] (c1) {
+            \textbf{Local Development}\\
+            \textcolor{black!75}{VS Code, Flask Backend \& MkDocs Source}
+        };
+        \node[nodegray, right=of c1] (c2) {
+            \textbf{GitHub Repository}\\
+            \textcolor{black!75}{Version Control on \texttt{main} Branch}
+        };
+        \node[nodegreen, above right=0.35cm and 0.95cm of c2] (c3) {
+            \textbf{Vercel Cloud Deploy}\\
+            \textcolor{black!75}{Serverless Python App (\texttt{flood-risk-ai-chi.vercel.app})}
+        };
+        \node[nodepurple, below right=0.35cm and 0.95cm of c2] (c4) {
+            \textbf{GitHub Pages Portal}\\
+            \textcolor{black!75}{Automated MkDocs Technical Documentation}
+        };
+
+        \draw[flowarrow] (c1.east) -- (c2.west);
+        \draw[flowarrow] (c2.north) |- (c3.west);
+        \draw[flowarrow] (c2.south) |- (c4.west);
+    \end{tikzpicture}
+    \caption{Continuous Integration and Dual-Platform Cloud Deployment Workflow}
+    \label{fig:cicd}
+\end{figure}
+
+\subsection{Live Experimental Results and Dashboard Output}
+The live production web interface (\url{https://flood-risk-ai-chi.vercel.app/}) renders a dark-mode glassmorphism Heads-Up Display (HUD) anchored over a full-screen interactive Leaflet.js map. When a user submits any city or regional query, the dashboard updates asynchronously in under $1\text{ second}$ to present:
+\begin{itemize}
+    \item \textbf{Live Meteorological Telemetry Panel:} Displays real-time ambient temperature ($^\circ\text{C}$), 1-hour rainfall intensity ($\text{mm}$), relative humidity ($\%$), and surface wind speed ($\text{m/s}$) ingested directly from OpenWeatherMap.
+    \item \textbf{Spatial Historical Threat Metrics:} Reports the exact count of historical DFO flood events within a $100\text{ km}$ Haversine radius alongside the geodesic distance ($\text{km}$) to the nearest historical flood epicenter.
+    \item \textbf{AI Risk Classification \& GIS Threat Overlay:} Highlights the predicted threat tier (\textit{Low Risk}, \textit{Medium Risk}, or \textit{High Risk}) via a color-coded status badge while smoothly panning the Leaflet.js camera to the resolved coordinates and drawing a $50\text{ km}$ geospatial threat radius circle.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Multi-Scenario Live Production Dashboard Validation}
+    \label{tab:live_validation}
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} X p{2.6cm} >{\bfseries}p{2.3cm}}
+        \toprule
+        Scenario Profile & Fused Atmospheric \& Spatial Signal & Map Overlay & Predicted Tier \\
+        \midrule
+        Arid / Dry Inland Region & Zero 1-hour precipitation ($0\text{ mm}$), low humidity, and zero historical DFO centroids within $100\text{ km}$. & Green $50\text{ km}$ radius & Low Risk \\
+        Monsoon / River Basin Hub & Elevated humidity ($>75\%$), moderate rainfall, and multiple historical flood centroids within $100\text{ km}$. & Amber $50\text{ km}$ radius & Medium Risk \\
+        Severe Storm Surge Zone & Heavy 1-hour rainfall ($>45\text{ mm}$), high wind/humidity, and close proximity ($<25\text{ km}$) to past flood epicenters. & Red $50\text{ km}$ radius & High Risk \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\smartfigure{result_live_dashboard.png}{Live Production Website Output on Vercel (\texttt{flood-risk-ai-chi.vercel.app})}{fig:live_result}{0.42}
+
+\subsection{System Verification and Test Cases}
+To validate correctness, fault tolerance, and boundary accuracy prior to final deployment, a 12-case end-to-end verification suite was executed across local and live Vercel serverless endpoints. All 12 test cases passed ($100\%$ pass rate), confirming accurate Random Forest classification ($82\%$ multi-class accuracy across $1,548$ fused DFO events) and sub-second warm-container response times.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.20}
+    \caption{System Verification and End-to-End Test Cases (TC-01 to TC-12)}
+    \label{tab:test_cases}
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{1.2cm} >{\bfseries}p{2.7cm} X X >{\bfseries}p{1.3cm}}
+        \toprule
+        Test ID & Module / Feature & Test Input \& Condition & Expected System Output & Result \\
+        \midrule
+        TC-01 & City Geocoding & Query \texttt{city=Patiala} via \texttt{GET /predict} & Resolves exact latitude/longitude and returns HTTP \texttt{200} JSON. & Pass \\
+        TC-02 & Global Location Lookup & Query international city (\texttt{city=Tokyo}) & Geocodes coordinates, queries DFO archive, and renders map view. & Pass \\
+        TC-03 & Missing Query Parameter & Request \texttt{GET /predict} without \texttt{city} parameter & Rejects request cleanly with structured HTTP \texttt{400} JSON error. & Pass \\
+        TC-04 & Invalid City Name & Query non-existent string (\texttt{city=Xyz123Invalid}) & Returns HTTP \texttt{404} JSON and displays user-friendly UI alert banner. & Pass \\
+        TC-05 & Geocoding Failover & Simulate OpenWeather Geo API timeout & Switches automatically to OpenStreetMap Nominatim geocoder. & Pass \\
+        TC-06 & Weather API Failover & Simulate invalid/expired \texttt{WEATHER\_API\_KEY} & Triggers \texttt{executeMockFallback()} without crashing backend. & Pass \\
+        TC-07 & Haversine Inner Bound & Synthetic centroid at $d = 99.5\text{ km}$ from target & Increments \texttt{past\_floods\_100km} count by $+1$. & Pass \\
+        TC-08 & Haversine Outer Bound & Synthetic centroid at $d = 100.5\text{ km}$ from target & Excludes event from $100\text{ km}$ count; updates \texttt{nearest\_flood\_km}. & Pass \\
+        TC-09 & Low-Risk Inference & $0\text{ mm}$ rain, $25\%$ humidity, $0$ nearby floods & Random Forest classifies \textit{Low Risk} with green map radius. & Pass \\
+        TC-10 & High-Risk Inference & $52\text{ mm}$ rain, $92\%$ humidity, $6$ nearby floods & Random Forest classifies \textit{High Risk} with red map radius. & Pass \\
+        TC-11 & RAM Singleton Caching & Send two consecutive queries to Vercel endpoint & Reuses cached model and CSV in memory ($<1\text{ s}$ latency). & Pass \\
+        TC-12 & Responsive GIS HUD & Load live Vercel URL on desktop and mobile widths & Map pans smoothly and HUD telemetry cards adapt without overflow. & Pass \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ==========================================
+% 7. CONCLUSION AND FUTURE SCOPE
+% ==========================================
+\section{Conclusion and Future Scope}
+
+\subsection{Conclusion}
+The \textbf{Real-Time Flood Risk AI Prediction System} demonstrates how combining real-time meteorological APIs with historical spatial disaster archives produces more context-aware hazard intelligence than either data source alone. Built with clean 3-tier object-oriented software engineering principles, documented via all 8 system models and an automated MkDocs portal, verified across 12 end-to-end test cases, and deployed live on Vercel, the system provides instant, accessible flood risk assessment worldwide.
+
+\subsection{Future Scope}
+\begin{itemize}
+    \item \textbf{Multi-Day Forecast Integration:} Extend inference from current 1-hour precipitation to 24-hour and 72-hour OpenWeather forecast windows for predictive early warning.
+    \item \textbf{Digital Elevation Model (DEM) Slope Features:} Incorporate SRTM terrain elevation and watershed drainage gradients alongside Haversine flood proximity.
+    \item \textbf{Automated SMS / Webhook Alerts:} Allow municipal authorities to subscribe to automated threshold alerts for high-risk districts.
+\end{itemize}
+
+% ==========================================
+% REFERENCES
+% ==========================================
+\begin{thebibliography}{9}
+    \bibitem{dfo}
+    G. R. Brakenridge, ``Global Active Archive of Large Flood Events,'' \textit{Dartmouth Flood Observatory, University of Colorado}, 2025. [Online]. Available: \url{https://floodobservatory.colorado.edu/}
+
+    \bibitem{openweather}
+    OpenWeather Ltd., ``Current Weather Data and Geocoding REST API Documentation,'' 2026. [Online]. Available: \url{https://openweathermap.org/api}
+
+    \bibitem{breiman}
+    L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001.
+
+    \bibitem{leaflet}
+    V. Agafonkin, ``Leaflet: An Open-Source JavaScript Library for Mobile-Friendly Interactive Maps,'' 2025. [Online]. Available: \url{https://leafletjs.com/}
+\end{thebibliography}
+
+\end{document}
