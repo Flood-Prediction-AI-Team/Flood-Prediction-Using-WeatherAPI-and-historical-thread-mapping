@@ -52,46 +52,57 @@ The system follows a decoupled 3-tier architecture deployed on **Vercel's server
 
 ```text
 .
-├── .github/                                       # GitHub Actions & MkDocs CI/CD workflows
-├── .vscode/                                       # Local VS Code workspace configurations
-├── assets/                                        # Global project assets, banners, and logos
-├── Code/                                          # Production application & ML source code (Vercel Root)
-│   ├── Frontend/                                  # Standalone frontend reference files
-│   ├── Merged_dataset/                            # Historical & balanced flood datasets
-│   │   ├── normal_dataset/                        # Baseline city, country, and parquet weather data
-│   │   ├── dataset_fusion.ipynb                   # Spatial-temporal dataset merging notebook
-│   │   ├── dfo_masterlist.csv                     # Dartmouth Flood Observatory (DFO) records
-│   │   ├── fused_historical_database.csv          # Production spatial lookup database
-│   │   ├── fused_historical_database_balanced.csv # Class-balanced training dataset
-│   │   └── historical_dataset.csv                 # Consolidated historical flood archive
-│   ├── public/                                    # Static mirror assets
-│   ├── static/                                    # Production CSS & JS served by Flask
-│   │   ├── script.js                              # Relative /predict API client & Leaflet map logic
-│   │   └── style.css                              # Glassmorphism HUD & responsive dashboard styling
-│   ├── templates/                                 # Flask HTML templates
-│   │   └── index.html                             # Main real-time prediction dashboard UI
-│   ├── .env                                       # Local API credentials (Git ignored)
-│   ├── .vercelignore                              # Excludes heavy training datasets & notebooks from deploy
-│   ├── app.py                                     # Vercel WSGI serverless entrypoint
-│   ├── backend.py                                 # 3-Tier Flask API, OpenWeather service & ML inference
-│   ├── flood_model.pkl                            # Trained Random Forest classifier (scikit-learn 1.9.0)
-│   ├── requirements.txt                           # Pinned Python dependencies for Vercel
-│   └── train_model.ipynb                          # Model training, synthetic noise & evaluation notebook
-├── Docs/                                          # Complete UCS503 documentation & submission artifacts
-│   ├── Diagrams/                                  # 8 UML & system architecture diagrams (dedicated folders)
-│   ├── Gantt Chart/                               # Project schedule & milestone tracker (.xlsx)
-│   ├── journals/                                  # Individual weekly progress journals (Markdown)
-│   ├── project-report-final/                      # Final project report (LaTeX & PDF)
-│   ├── project-report-prototype-stage/            # Prototype stage report & slides (LaTeX & PDF)
-│   ├── Flood_Prediction_System.pptx.pdf           # Project presentation slides (PDF)
-│   ├── Flood_Risk_AI_Test_Cases.pdf               # Software verification & test cases suite
-│   └── index.md                                   # MkDocs documentation homepage
-├── Research Proposal/                             # Academic proposal document & slides (LaTeX & PDF)
-├── site/                                          # Compiled MkDocs static site (Git ignored)
-├── .gitattributes                                 # Git line-ending attributes
-├── .gitignore                                     # Git tracking exclusions (.env, __pycache__, site/)
-├── mkdocs.yml                                     # MkDocs Material static site configuration
-└── README.md                                      # Repository overview (You are here)
+├── .github/                                           # GitHub Actions & MkDocs CI/CD workflows
+├── .vscode/                                           # Local VS Code workspace configurations
+├── assets/                                            # Global project assets, banners, and logos
+├── Code/                                              # Production application & ML source code (Vercel Root)
+│   ├── Merged_dataset/                                # Historical & balanced flood datasets
+│   │   ├── normal_dataset/                            # Baseline city, country, and parquet weather data
+│   │   ├── dataset_fusion.ipynb                       # Spatial-temporal dataset merging notebook
+│   │   ├── dfo_masterlist.csv                         # Dartmouth Flood Observatory (DFO) records
+│   │   ├── fused_historical_database.csv              # Production spatial lookup database
+│   │   ├── fused_historical_database_balanced.csv     # Class-balanced training dataset
+│   │   └── historical_dataset.csv                     # Consolidated historical flood archive
+│   ├── static/                                        # Production CSS & JS served by Flask
+│   │   ├── script.js                                  # Relative /predict API client & Leaflet map logic
+│   │   └── style.css                                  # Glassmorphism HUD & responsive dashboard styling
+│   ├── templates/                                     # Flask HTML templates
+│   │   └── index.html                                 # Main real-time prediction dashboard UI
+│   ├── .env                                           # Local API credentials (Git ignored)
+│   ├── .vercelignore                                  # Excludes heavy training datasets & notebooks from deploy
+│   ├── app.py                                         # Vercel WSGI serverless entrypoint
+│   ├── backend.py                                     # 3-Tier Flask API, OpenWeather service & ML inference
+│   ├── flood_model.pkl                                # Trained Random Forest classifier (scikit-learn 1.9.0)
+│   ├── requirements.txt                               # Pinned Python dependencies for Vercel
+│   └── train_model.ipynb                              # Model training, synthetic noise & evaluation notebook
+├── Docs/                                              # Complete UCS503 documentation & submission artifacts
+│   ├── Diagrams/                                      # 8 UML & system architecture diagrams (dedicated folders)
+│   ├── Gantt Chart/                                   # Project schedule & milestone tracker (.xlsx / .pdf)
+│   ├── journals/                                      # Individual weekly progress journals (Markdown)
+│   │   ├── 1024240005-Amit/                           # Amit Bishnoi's progress journal directory
+│   │   │   └── journal.md                             # Weekly progress journal (Amit Bishnoi)
+│   │   └── 1024240015_Diksha/                         # Diksha Garg's progress journal directory
+│   │       └── journal.md                             # Weekly progress journal (Diksha Garg)
+│   ├── project-report-final/                          # Final project report & presentation artifacts
+│   │   ├── final_presentation.pdf                     # Final project presentation slides (PDF)
+│   │   ├── final_report.pdf                           # Final UCS503 project report (PDF)
+│   │   └── main.tex                                   # Final project report LaTeX source
+│   ├── project-report-prototype-stage/                # Prototype stage report & slides
+│   │   ├── main.tex                                   # Prototype stage report LaTeX source
+│   │   ├── prototype_presentation.pptx.pdf            # Prototype presentation slides (PDF)
+│   │   └── prototype_report_final.pdf                 # Prototype stage report (PDF)
+│   ├── index.md                                       # MkDocs documentation homepage
+│   └── Test_Cases_pdf.pdf                             # Software verification & test cases suite
+├── Research Proposal/                                 # Academic proposal document & slides (LaTeX & PDF)
+│   ├── main.tex                                       # Research proposal LaTeX source
+│   ├── proposal_presentation.pptx.pdf                 # Proposal presentation slides (PDF)
+│   └── proposal_report.pdf                            # Research proposal report (PDF)
+├── site/                                              # Compiled MkDocs static site (Git ignored)
+├── .gitattributes                                     # Git line-ending attributes
+├── .gitignore                                         # Git tracking exclusions (.env, __pycache__, site/)
+├── LICENSE                                            # Project open-source license
+├── mkdocs.yml                                         # MkDocs Material static site configuration
+└── README.md                                          # Repository overview (You are here)
 ```
 
 ---
@@ -129,3 +140,4 @@ The system follows a decoupled 3-tier architecture deployed on **Vercel's server
 | :--- | :--- | :--- |
 | **Amit Bishnoi** | `1024240005` | Backend Architecture (`backend.py`, `app.py`), ML Training (`flood_model.pkl`), Frontend Dashboard, MkDocs Portal & Vercel Deployment |
 | **Diksha Garg** | `1024240015` | Data Cleaning & Fusion (`Merged_dataset/`),Backend Architecture (`backend.py`, `app.py`), Haversine Spatial Indexing, UML & Architecture Diagrams, LaTeX Reports, Gantt Chart & Leaflet Integration | Vercel Deployment 
+````[cite: 92, 94, 95]
