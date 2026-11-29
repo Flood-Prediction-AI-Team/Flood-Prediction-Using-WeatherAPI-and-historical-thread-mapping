@@ -128,4 +128,4 @@ The system follows a decoupled 3-tier architecture deployed on **Vercel's server
 | Name | Roll Number | Contributions |
 | :--- | :--- | :--- |
 | **Amit Bishnoi** | `1024240005` | Backend Architecture (`backend.py`, `app.py`), ML Training (`flood_model.pkl`), Frontend Dashboard, MkDocs Portal & Vercel Deployment |
-| **Diksha Garg** | `1024240015` | Data Cleaning & Fusion (`Merged_dataset/`), Haversine Spatial Indexing, UML & Architecture Diagrams, LaTeX Reports, Gantt Chart & Leaflet Integration |
+| **Diksha Garg** | `1024240015` | Data Cleaning & Fusion (`Merged_dataset/`),Backend Architecture (`backend.py`, `app.py`), Haversine Spatial Indexing, UML & Architecture Diagrams, LaTeX Reports, Gantt Chart & Leaflet Integration | Vercel Deployment 
