@@ -228,4 +228,3 @@ All project documentation, research proposals, and prototype reports are maintai
   <b>Flood-Risk AI</b> • Real-Time Flood Prediction & Threat Mapping System • Academic Year 2026–27<br>
   <i>Thapar Institute of Engineering and Technology, Patiala</i>
 </p>
-````[cite: 30]
