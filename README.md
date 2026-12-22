@@ -13,6 +13,8 @@
 🌐 **[Launch Live Web Dashboard (Vercel)](https://flood-risk-ai-chi.vercel.app/)**  
 📖 **[View Full Project Documentation (GitHub Pages)](https://Flood-Prediction-AI-Team.github.io/Flood-Prediction-Using-WeatherAPI-and-historical-thread-mapping/)**
 
+[![Flood-Risk AI Live Dashboard](assets/dashboard.png)](https://flood-risk-ai-chi.vercel.app/)
+
 ---
 
 ## 📖 Project Overview
